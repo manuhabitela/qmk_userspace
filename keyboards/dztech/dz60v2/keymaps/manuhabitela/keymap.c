@@ -103,6 +103,44 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 
 
+/* global qmk function called anytime a layer is activated */
+layer_state_t layer_state_set_user(layer_state_t state) {
+  // send the layer name to the computer on every layer change
+  static uint8_t last_highest_layer = 255; // Initialize to invalid value
+  uint8_t highest_layer = get_highest_layer(state);
+
+  // Only send if the highest layer actually changed
+  if (highest_layer != last_highest_layer) {
+    last_highest_layer = highest_layer;
+    uint8_t data[32] = {0};
+    const char *layer_name;
+    switch (highest_layer) {
+      case L_BASE:
+        layer_name = "base";
+        break;
+      case L_NAV:
+        layer_name = "nav";
+        break;
+      case L_NAV_LOCK:
+        layer_name = "nav-lock";
+        break;
+      default:
+        layer_name = "unknown";
+        break;
+    }
+    for (uint8_t i = 0; i < 31 && layer_name[i] != '\0'; i++) {
+      data[i] = layer_name[i];
+    }
+    host_raw_hid_send(data, 32);
+  }
+  return state;
+}
+
+
+
+
+
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [L_BASE] = LAYOUT_60_ansi_split_space_rshift(
     KC_ESCAPE, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, KC_MINUS, KC_EQUAL, KC_BACKSPACE,
@@ -117,7 +155,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     KC_GRAVE, KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11, KC_F12, KC_DELETE,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_HOME, KC_PAGE_DOWN, KC_PAGE_UP, KC_END, KC_TRNS, KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_TRNS, KC_TRNS,
-    KC_TRNS, QK_AUTO_SHIFT_TOGGLE, QK_AUTO_SHIFT_DOWN, QK_AUTO_SHIFT_UP, QK_AUTO_SHIFT_REPORT, KC_TRNS, KC_TRNS, LUMBERJ, KC_VOLD, KC_VOLU, KC_MUTE, KC_TRNS, KC_TRNS,
+    KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, LUMBERJ, KC_VOLD, KC_VOLU, KC_MUTE, KC_TRNS, KC_TRNS,
     KC_TRNS, KC_TRNS, KC_TRNS, KC_LGUI, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_RCTL
   ),
 
