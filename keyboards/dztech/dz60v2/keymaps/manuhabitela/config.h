@@ -4,5 +4,3 @@
 // #define FLOW_TAP_TERM 150
 // #define CHORDAL_HOLD
 // #define SPECULATIVE_HOLD
-#define LUMBERJACK_COLOR
-#define LUMBERJACK_OFF_AT_BOOT

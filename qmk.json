@@ -1,6 +1,8 @@
 {
     "userspace_version": "1.1",
     "build_targets": [
-        ["dztech/dz60v2", "manuhabitela"]
+        ["dztech/dz60v2", "manuhabitela"],
+        ["4pplet/waffling60/rev_e", "manuhabitela"],
+        ["dk6064", "manuhabitela"]
     ]
 }
