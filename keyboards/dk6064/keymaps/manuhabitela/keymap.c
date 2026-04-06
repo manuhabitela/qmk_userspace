@@ -140,14 +140,17 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 
 
 
+/* I can either use a 2u left shift or classic 2.25u left shift. Depending on this I build the keymap differently */
+#define two_u_shift 1
+
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [L_BASE] = { \
     { KC_ESCAPE, KC_1, KC_2, KC_3, KC_4, KC_5, KC_6, KC_7, KC_8, KC_9, KC_0, KC_MINUS, KC_EQUAL, KC_BACKSPACE, KC_BACKSPACE}, \
     { KC_TAB, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_LEFT_BRACKET, KC_RIGHT_BRACKET, KC_BACKSLASH, KC_NO}, \
     { KC_LCTL, KC_A, KC_S, KC_D, KC_F, KC_G, KC_H, KC_J, KC_K, KC_L, KC_SEMICOLON, KC_QUOTE, KC_NO, KC_ENTER, KC_NO}, \
-    { KC_LSFT, KC_NO, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMMA, KC_DOT, KC_SLASH, KC_NO, KC_RSFT, LCTL(KC_F15)}, \
-    { KC_INSERT, KC_CAPS_LOCK, KC_LALT, KC_NO, LGUI_T(KC_SPACE), KC_NO, KC_NO, TD(NAV_TOGGLE_HOLD), KC_SPACE, KC_NO, KC_RALT, KC_APPLICATION, KC_NO, LGUI(KC_F15), KC_F15} \
+    { KC_LSFT, KC_NO, KC_Z, KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMMA, KC_DOT, KC_SLASH, two_u_shift ? KC_RSFT : KC_NO, two_u_shift ? LGUI(LCTL(LSFT(KC_F15))) : KC_RSFT, LCTL(KC_F15)}, \
+    { KC_INSERT, KC_CAPS_LOCK, KC_LALT, KC_NO, LGUI_T(KC_SPACE), KC_NO, KC_NO, TD(NAV_TOGGLE_HOLD), KC_SPACE, KC_NO, KC_RALT, KC_APPLICATION, two_u_shift ? LGUI(LSFT(KC_F15)) : KC_NO, LGUI(KC_F15), KC_F15} \
  },
 
  /* navigation layer (+ function row) */
